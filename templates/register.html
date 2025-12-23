@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Register – AI Shop Expenses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+  />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <div class="auth-brand">
+      <img
+        src="{{ url_for('static', filename='img/logo.png') }}"
+        alt="AI Shop Expenses logo"
+        class="auth-logo-img"
+      />
+      <div class="brand-text">
+        <div class="brand-name">AI Shop Expenses</div>
+        <div class="brand-subtitle">Create your shop account</div>
+      </div>
+    </div>
+
+    <section class="auth-card">
+      <h1 class="auth-title">Create account</h1>
+      <p class="auth-subtitle">
+        Set up your login to keep expenses separate per user.
+      </p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <ul class="flash-list">
+        {% for category, msg in messages %}
+        <li class="flash flash-{{ category }}">{{ msg }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% endwith %}
+
+      <form method="post" class="auth-form">
+        <label>Username</label>
+        <input type="text" name="username" required />
+
+        <label>Password</label>
+        <input type="password" name="password" required />
+
+        <button type="submit" class="btn-primary full-width">
+          Register
+        </button>
+      </form>
+
+      <p class="auth-meta">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Log in</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

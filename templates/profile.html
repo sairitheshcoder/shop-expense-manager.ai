@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Your profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+  />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img
+        src="{{ url_for('static', filename='img/logo.png') }}"
+        alt="AI Shop Expenses logo"
+        class="nav-logo-img"
+      />
+      <div class="brand-text">
+        <div class="brand-name">AI Shop Expenses</div>
+        <div class="brand-subtitle">Profile</div>
+      </div>
+    </div>
+
+    <div class="user-pill">
+      <div class="user-avatar">
+        {{ (username[0]|upper) if username else 'S' }}
+      </div>
+      <div class="user-info">
+        <span class="user-name">{{ username or "Shop Owner" }}</span>
+        <a href="{{ url_for('index') }}" class="logout-link">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="column">
+      <section class="card">
+        <h2>Business profile</h2>
+        <p class="card-caption">
+          Describe your shop so it appears with your dashboard.
+        </p>
+
+        <form method="post" class="form-grid">
+          <div class="form-group full-width">
+            <label>Business / shop name</label>
+            <input
+              type="text"
+              name="business_name"
+              value="{{ business_name }}"
+              placeholder="Sri Lakshmi Provisions"
+            />
+          </div>
+
+          <div class="form-group full-width">
+            <label>Profile description</label>
+            <textarea
+              name="shop_description"
+              rows="4"
+              class="full-width-input"
+              placeholder="Owner of a local grocery shop serving the neighbourhood..."
+            >{{ shop_description }}</textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Save profile</button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

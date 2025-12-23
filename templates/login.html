@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Login – AI Shop Expenses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+  />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <div class="auth-brand">
+      <img
+        src="{{ url_for('static', filename='img/logo.png') }}"
+        alt="AI Shop Expenses logo"
+        class="auth-logo-img"
+      />
+      <div class="brand-text">
+        <div class="brand-name">AI Shop Expenses</div>
+        <div class="brand-subtitle">Smart expense planner</div>
+      </div>
+    </div>
+
+    <section class="auth-card">
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to manage your shop expenses.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <ul class="flash-list">
+        {% for category, msg in messages %}
+        <li class="flash flash-{{ category }}">{{ msg }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% endwith %}
+
+      <form method="post" class="auth-form">
+        <label>Username</label>
+        <input type="text" name="username" required />
+
+        <label>Password</label>
+        <input type="password" name="password" required />
+
+        <button type="submit" class="btn-primary full-width">
+          Log in
+        </button>
+      </form>
+
+      <p class="auth-meta">
+        New here?
+        <a href="{{ url_for('register') }}">Create an account</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

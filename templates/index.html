@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Shop Expenses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+  />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="brand">
+      <img
+        src="{{ url_for('static', filename='img/logo.png') }}"
+        alt="AI Shop Expenses logo"
+        class="nav-logo-img"
+      />
+      <div class="brand-text">
+        <div class="brand-name">AI Shop Expenses</div>
+        <div class="brand-subtitle">Smart expense planner for your shop</div>
+      </div>
+    </div>
+
+    <div class="user-pill">
+      <div class="user-avatar">
+        {{ (username[0]|upper) if username else 'S' }}
+      </div>
+      <div class="user-info">
+        <span class="user-name">{{ username or "Shop Owner" }}</span>
+        <span class="user-role">Local business</span>
+      </div>
+      <a href="{{ url_for('profile') }}" class="logout-link">Profile</a>
+      <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left column: forms + AI helper -->
+    <section class="column">
+      <section class="card">
+        <h2>Quick entry</h2>
+        <p class="card-caption">
+          Add today’s purchase or expense in a few seconds.
+        </p>
+        <form id="expense-form" class="form-grid">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" step="0.01" id="amount" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label>Category</label>
+            <input
+              type="text"
+              id="category"
+              placeholder="Groceries, Rent, Stock, Electricity..."
+            />
+          </div>
+
+          <div class="form-group full-width">
+            <label>Description</label>
+            <input
+              type="text"
+              id="description"
+              placeholder="Short note, e.g. Milk and bread for shop"
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Save expense</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>AI helper</h2>
+        <p class="card-caption">
+          Paste a line, let AI fill the fields for you.
+        </p>
+        <textarea
+          id="ai-text"
+          rows="3"
+          class="full-width-input"
+          placeholder="Example: Bought vegetables and fruits for 250 rupees for the shop"
+        ></textarea>
+        <div class="form-actions">
+          <button id="ai-parse-btn" class="btn-secondary">
+            Fill form using AI
+          </button>
+        </div>
+        <pre id="ai-result" class="ai-result"></pre>
+      </section>
+    </section>
+
+    <section class="column">
+      <section class="card highlight">
+        <div class="card-header-row">
+          <div>
+            <h2>Spending insights</h2>
+            <p class="card-caption">
+              Get a quick summary of your recent shop expenses.
+            </p>
+          </div>
+          <button id="ai-insights-btn" class="btn-chip">
+            Refresh insights
+          </button>
+        </div>
+        <p id="insights-box" class="insights-text">
+          Click “Refresh insights” to analyse your expenses.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Recent expenses</h2>
+        <p class="card-caption">
+          Latest entries saved in your local database.
+        </p>
+        <div class="table-wrapper">
+          <table id="expense-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
